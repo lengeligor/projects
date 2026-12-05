@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "public-mcp": {
+        "type": "remote",
+        "url": "https://mcp.opencode.com"
+      }
+    }
+  }
+}

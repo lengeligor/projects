@@ -1,0 +1,8 @@
+node_modules/
+/.hindsight/*
+!.hindsight/config.json
+!.hindsight/decisions.json
+!.hindsight/actions.json
+!.hindsight/metadata.json
+.env
+*.log
