@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "description": "Hindsight decision and action storage for projects",
+  "rootDirectory": ".hindsight",
+  "records": {
+    "decisions": "decisions.json",
+    "actions": "actions.json",
+    "metadata": "metadata.json"
+  }
+}
