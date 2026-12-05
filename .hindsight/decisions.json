@@ -46,6 +46,22 @@
       "timestamp": "2026-12-05T20:00:00.000000",
       "status": "recorded",
       "project": "projects"
+    },
+    {
+      "id": 7,
+      "description": "Test decision",
+      "reason": "--reason",
+      "timestamp": "2026-12-05T15:01:29.151077",
+      "status": "recorded",
+      "project": "general"
+    },
+    {
+      "id": 8,
+      "description": "Test decision",
+      "reason": "--reason",
+      "timestamp": "2026-12-05T15:01:31.846902",
+      "status": "recorded",
+      "project": "general"
     }
   ],
   "description": "Record of all significant decisions made during project work"
