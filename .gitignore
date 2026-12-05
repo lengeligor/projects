@@ -4,5 +4,7 @@ node_modules/
 !.hindsight/decisions.json
 !.hindsight/actions.json
 !.hindsight/metadata.json
+!.hindsight/dashboard.html
+!.hindsight/serve_dashboard.py
 .env
 *.log

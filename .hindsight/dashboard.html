@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hindsight Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #0d1117;
+            color: #c9d1d9;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #e8eaed;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #8b949e;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .card h3 {
+            color: #8b949e;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .entry {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #3a4048;
+        }
+
+        .entry:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .entry-id {
+            color: #484f58;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .entry-description {
+            color: #e8eaed;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 4px 0;
+        }
+
+        .entry-meta {
+            color: #484f58;
+            font-size: 0.7rem;
+        }
+
+        .entry-meta span {
+            margin-right: 15px;
+        }
+
+        .entry-reason {
+            color: #72767d;
+            font-size: 0.75rem;
+            font-style: italic;
+        }
+
+        .entry-details {
+            color: #c9d1d9;
+            font-size: 0.85rem;
+            background: #2a2f35;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+
+        .empty-state {
+            color: #484f58;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        @media (max-width: 480px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hindsight Dashboard</h1>
+
+        <div class="section">
+            <h2>Decisions</h2>
+            <div class="grid" id="decisions-grid">
+                <div class="empty-state">No decisions recorded yet</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Actions</h2>
+            <div class="grid" id="actions-grid">
+                <div class="empty-state">No actions recorded yet</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadDashboard() {
+            const decisionsResponse = await fetch('.hindsight/decisions.json');
+            const decisionsData = await decisionsResponse.json();
+
+            const actionsResponse = await fetch('.hindsight/actions.json');
+            const actionsData = await actionsResponse.json();
+
+            renderDecisions(decisionsData);
+            renderActions(actionsData);
+        }
+
+        function renderDecisions(data) {
+            const grid = document.getElementById('decisions-grid');
+
+            if (data.entries.length === 0) {
+                grid.innerHTML = '<div class="empty-state">No decisions recorded yet</div>';
+                return;
+            }
+
+            grid.innerHTML = data.entries.map((entry, index) => `
+                <div class="entry">
+                    <div class="entry-id">Decision #${entry.id}</div>
+                    <div class="entry-description">${escapeHtml(entry.description)}</div>
+                    ${entry.reason ? `<div class="entry-reason">Preto: ${escapeHtml(entry.reason)}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function renderActions(data) {
+            const grid = document.getElementById('actions-grid');
+
+            if (data.entries.length === 0) {
+                grid.innerHTML = '<div class="empty-state">No actions recorded yet</div>';
+                return;
+            }
+
+            grid.innerHTML = data.entries.map((entry, index) => `
+                <div class="entry">
+                    <div class="entry-id">Action #${entry.id}</div>
+                    <div class="entry-description">${escapeHtml(entry.description)}</div>
+                    ${entry.details ? `<div class="entry-details">Podrobnosti: ${escapeHtml(entry.details)}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', loadDashboard);
+    </script>
+</body>
+</html>
