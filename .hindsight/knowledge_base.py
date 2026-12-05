@@ -9,7 +9,6 @@ Uses only built-in Python modules - no external dependencies required.
 
 import json
 import os
-import math
 from datetime import datetime
 from collections import defaultdict
 

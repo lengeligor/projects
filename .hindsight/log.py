@@ -8,11 +8,11 @@ from datetime import datetime
 from collections import defaultdict
 
 # Paths
-PROJECT_DIR = os.getcwd
-DECISIONS_PATH = os.path.join(PROJECT_DIR(), '.hindsight', 'decisions.json')
-ACTIONS_PATH = os.path.join(PROJECT_DIR(), '.hindsight', 'actions.json')
-KB_PATH = os.path.join(PROJECT_DIR(), '.hindsight', 'knowledge_base.json')
-CATS_PATH = os.path.join(PROJECT_DIR(), '.hindsight', 'project_categories.json')
+PROJECT_DIR = os.getcwd()
+DECISIONS_PATH = os.path.join(PROJECT_DIR, '.hindsight', 'decisions.json')
+ACTIONS_PATH = os.path.join(PROJECT_DIR, '.hindsight', 'actions.json')
+KB_PATH = os.path.join(PROJECT_DIR, '.hindsight', 'knowledge_base.json')
+CATS_PATH = os.path.join(PROJECT_DIR, '.hindsight', 'project_categories.json')
 
 
 def load_json(path, default=None):
@@ -49,13 +49,13 @@ def record_decision(description, reason, project="general", tags=None):
 def _register_tags(project, tags):
     try:
         import importlib.util, sys
-        sys.path.insert(0, PROJECT_DIR())
-        spec = importlib.util.spec_from_file_location("cats", os.path.join(PROJECT_DIR(), '.hindsight', 'project_categories.py'))
+        sys.path.insert(0, PROJECT_DIR)
+        spec = importlib.util.spec_from_file_location("cats", os.path.join(PROJECT_DIR, '.hindsight', 'project_categories.py'))
         cats_mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(cats_mod)
         cats_mod.register_project(project, tags=tags)
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"Warning: Tag registration failed for project '{project}': {e}")
 
 
 # --- Actions ---
@@ -76,11 +76,11 @@ def record_action(description, details="", project="general", tags=None):
 # --- Knowledge Base (keyword search) ---
 def _get_kb():
     import importlib.util, sys
-    sys.path.insert(0, PROJECT_DIR())
-    spec = importlib.util.spec_from_file_location("kb", os.path.join(PROJECT_DIR(), '.hindsight', 'knowledge_base.py'))
+    sys.path.insert(0, PROJECT_DIR)
+    spec = importlib.util.spec_from_file_location("kb", os.path.join(PROJECT_DIR, '.hindsight', 'knowledge_base.py'))
     kb_mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(kb_mod)
-    return kb_mod.KnowledgeBase(os.path.join(PROJECT_DIR(), '.hindsight', 'knowledge_base.json'))
+    return kb_mod.KnowledgeBase(os.path.join(PROJECT_DIR, '.hindsight', 'knowledge_base.json'))
 
 
 def record_knowledge(title, content, project="general", tags=None, description=""):
@@ -97,8 +97,8 @@ def search_knowledge(query, project=None, limit=10, by_tags=None):
 # --- Project Categories ---
 def _get_cats():
     import importlib.util, sys
-    sys.path.insert(0, PROJECT_DIR())
-    spec = importlib.util.spec_from_file_location("cats", os.path.join(PROJECT_DIR(), '.hindsight', 'project_categories.py'))
+    sys.path.insert(0, PROJECT_DIR)
+    spec = importlib.util.spec_from_file_location("cats", os.path.join(PROJECT_DIR, '.hindsight', 'project_categories.py'))
     cats_mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cats_mod)
     return cats_mod.ProjectCategories(CATS_PATH)

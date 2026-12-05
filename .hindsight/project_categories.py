@@ -95,7 +95,7 @@ class ProjectCategories:
     
     def remove_project_tag(self, project_name, tag):
         """Remove a tag from a project."""
-        if tag in self.project_tags[project_name]:
+        if project_name in self.project_tags and tag in self.project_tags[project_name]:
             self.project_tags[project_name].discard(tag)
             self.save()
     
