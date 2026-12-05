@@ -6,5 +6,8 @@ node_modules/
 !.hindsight/metadata.json
 !.hindsight/dashboard.html
 !.hindsight/serve_dashboard.py
+!.hindsight/knowledge_base.py
+!.hindsight/project_categories.py
+!.hindsight/log.py
 .env
 *.log
