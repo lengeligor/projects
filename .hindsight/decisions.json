@@ -6,6 +6,46 @@
       "reason": "User requested full OpenCode initialization with git, Playwright, and hindsight decision storage",
       "timestamp": "2026-12-05T14:40:26.789731",
       "status": "recorded"
+    },
+    {
+      "id": 2,
+      "description": "Choose PostgreSQL database for n8n-automation project",
+      "reason": "Better ACID compliance ensures data integrity for automation workflows involving financial or sensitive data",
+      "timestamp": "2026-12-05T14:49:36.547069",
+      "status": "recorded",
+      "project": "n8n-automation"
+    },
+    {
+      "id": 3,
+      "description": "Use MongoDB for caching layer",
+      "reason": "Flexible schema and high performance for temporary automation state and session data",
+      "timestamp": "2026-12-05T14:53:36.163448",
+      "status": "recorded",
+      "project": "general"
+    },
+    {
+      "id": 4,
+      "description": "Use PostgreSQL for persistence layer",
+      "reason": "Persistent storage with ACID guarantees for automation session data and workflow state",
+      "timestamp": "2026-12-05T14:53:53.350303",
+      "status": "recorded",
+      "project": "general"
+    },
+    {
+      "id": 5,
+      "description": "Implement bcrypt password hashing for authentication",
+      "reason": "Secure password storage with adaptive cost factor protects against brute-force attacks",
+      "timestamp": "2026-12-05T14:50:35.940642",
+      "status": "recorded",
+      "project": "general"
+    },
+    {
+      "id": 6,
+      "description": "Set up GitHub Actions CI/CD pipeline",
+      "reason": "Automated testing and deployment pipeline ensures consistent code quality and enables reliable release workflows",
+      "timestamp": "2026-12-05T20:00:00.000000",
+      "status": "recorded",
+      "project": "projects"
     }
   ],
   "description": "Record of all significant decisions made during project work"
