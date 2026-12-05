@@ -1,4 +1,12 @@
 {
-  "entries": [],
+  "entries": [
+    {
+      "id": 1,
+      "description": "Initialize OpenCode in projects directory",
+      "reason": "User requested full OpenCode initialization with git, Playwright, and hindsight decision storage",
+      "timestamp": "2026-12-05T14:40:26.789731",
+      "status": "recorded"
+    }
+  ],
   "description": "Record of all significant decisions made during project work"
 }
